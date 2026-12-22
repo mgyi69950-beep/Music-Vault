@@ -1,6 +1,6 @@
-const CACHE_NAME = "music-mood-vault-v2";
+const CACHE_NAME = "music-mood-vault-v3";
 const ASSETS = [
-  "./",
+  "./1797951091066.jpg"
   "./index.html",
   "./manifest.json"
 ];
