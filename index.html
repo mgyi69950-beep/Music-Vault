@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Music Mood Vault</title>
+  <title>Music Mood Vault — Offline Bundle</title>
   <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/jpeg" href="./1797995700351.jpg" />
-  <link rel="apple-touch-icon" href="./1797995700351.jpg" />
   <style>
     :root {
       --bg: #0f172a;
@@ -16,192 +15,46 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
       --danger: #ef4444;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      padding: 20px 16px 40px;
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    header h1 {
-      font-size: 1.6rem;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 20px;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px 16px 48px; max-width: 540px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 20px; }
+    header h1 { font-size: 1.55rem; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.9rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 18px; }
     input, select, textarea {
-      width: 100%;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-      padding: 12px;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-      outline: none;
+      width: 100%; background: #0f172a; border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text); padding: 11px 12px; font-size: 0.94rem; margin-bottom: 11px;
     }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 76px;
-    }
-
     button.primary {
-      width: 100%;
-      background: var(--accent);
-      color: #0f172a;
-      font-weight: 700;
-      border: none;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 1rem;
-      cursor: pointer;
+      width: 100%; background: var(--accent); color: #0f172a; font-weight: 700;
+      border: none; border-radius: 10px; padding: 12px; font-size: 1rem; cursor: pointer;
     }
-
-    button.primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-    }
-
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
     .chip {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      white-space: nowrap;
-      cursor: pointer;
+      background: #0f172a; border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 13px; border-radius: 999px; font-size: 0.84rem; white-space: nowrap; cursor: pointer;
     }
-
-    .chip.active {
-      background: var(--accent);
-      color: #0f172a;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    .song-item {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .song-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .song-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .song-artist {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 8px;
-    }
-
-    .mood-badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      font-size: 0.78rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .song-note {
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      line-height: 1.45;
-      margin-bottom: 10px;
-      white-space: pre-wrap;
-    }
-
-    .song-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 8px;
-    }
-
-    .song-link {
-      color: var(--accent);
-      font-size: 0.88rem;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .delete-btn {
-      background: transparent;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: var(--danger);
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      padding: 24px 10px;
-      font-size: 0.9rem;
-    }
+    .chip.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 700; }
+    .song-item { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .song-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .song-title { font-weight: 700; font-size: 1.02rem; }
+    .song-artist { color: var(--muted); font-size: 0.88rem; margin: 3px 0 8px; }
+    .badge { background: rgba(56,189,248,0.15); color: var(--accent); font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; }
+    .song-note { color: #cbd5e1; font-size: 0.86rem; margin-bottom: 10px; white-space: pre-wrap; }
+    audio { width: 100%; height: 38px; margin: 8px 0; }
+    .song-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+    .song-link { color: var(--accent); font-size: 0.86rem; text-decoration: none; font-weight: 600; }
+    .del-btn { background: transparent; border: 1px solid rgba(239,68,68,0.45); color: var(--danger); border-radius: 8px; padding: 4px 10px; font-size: 0.8rem; cursor: pointer; }
+    .empty { text-align: center; color: var(--muted); padding: 20px; font-size: 0.9rem; }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-bottom: 11px; line-height: 1.4; }
   </style>
 </head>
 <body>
   <header>
     <h1>🎵 Music Mood Vault</h1>
-    <p>သီချင်းတွေကို Mood tag နဲ့ Offline စုဆောင်းထားပါ</p>
+    <p>music/ folder ထဲက MP3 တွေကို Offline နားထောင်ပါ</p>
   </header>
 
   <section class="card">
@@ -216,14 +69,16 @@
         <option value="Happy">Happy (ပျော်ရွှင်စရာ)</option>
         <option value="Night">Night (ညဘက်နားထောင်ရန်)</option>
       </select>
-      <input type="url" id="link" placeholder="Link ထည့်ရန် (Spotify / YouTube — မထည့်လည်းရ)" />
-      <textarea id="note" placeholder="မှတ်စု (ဘယ်အချိန်နားထောင်ရင်ကောင်းလဲ...)"></textarea>
+      <input type="text" id="audioPath" placeholder="Audio ဖိုင်လမ်းကြောင်း (ဥပမာ ./music/song1.mp3)" />
+      <div class="hint">File picker မလိုဘဲ HTML ဖိုင်ဘေးက <code>music/</code> folder ထဲက MP3 ဖိုင်နာမည်ကို ထည့်ပေးပါ။</div>
+      <input type="url" id="link" placeholder="Link (Optional — Online ဖွင့်ရန်)" />
+      <textarea id="note" placeholder="မှတ်စု..."></textarea>
       <button type="submit" class="primary">+ Vault ထဲ သိမ်းမယ်</button>
     </form>
   </section>
 
   <section class="card">
-    <input type="search" id="searchInput" placeholder="သီချင်း / အဆိုတော် / မှတ်စု ရှာမယ်..." />
+    <input type="search" id="searchInput" placeholder="ရှာရန်..." />
     <div class="filters" id="filterChips">
       <button type="button" class="chip active" data-mood="All">All</button>
       <button type="button" class="chip" data-mood="Chill">Chill</button>
@@ -237,95 +92,111 @@
   </section>
 
   <script>
-    const STORAGE_KEY = "music_mood_vault_items";
-    let songs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    let activeMood = "All";
+    const STORAGE_KEY = "music_mood_vault_bundle_v1";
+    const defaultSongs = [
+      {
+        id: "demo-1",
+        title: "Sample Chill Track",
+        artist: "Local Bundle",
+        mood: "Chill",
+        audioSrc: "./music/song1.mp3",
+        link: "",
+        note: "music/song1.mp3 ကို ထည့်ထားရင် Offline ဖွင့်လို့ရပါမယ်။"
+      }
+    ];
 
-    const form = document.getElementById("vaultForm");
-    const listEl = document.getElementById("vaultList");
-    const searchInput = document.getElementById("searchInput");
-    const filterChips = document.getElementById("filterChips");
+    let songs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (!Array.isArray(songs)) {
+      songs = defaultSongs;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(songs));
+    }
+
+    let activeMood = "All";
 
     function saveSongs() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(songs));
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function normalizeAudioPath(val) {
+      const clean = String(val || "").trim();
+      if (!clean) return "";
+      if (/^(https?:\/\/|file:\/\/|\.?\/)/i.test(clean)) return clean;
+      return "./music/" + clean;
     }
 
     function renderSongs() {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = songs.filter((song) => {
-        const matchMood = activeMood === "All" || song.mood === activeMood;
-        const matchQuery =
-          !q ||
-          song.title.toLowerCase().includes(q) ||
-          song.artist.toLowerCase().includes(q) ||
-          (song.note || "").toLowerCase().includes(q);
-        return matchMood && matchQuery;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const listEl = document.getElementById("vaultList");
+
+      const filtered = songs.filter((s) => {
+        const mOk = activeMood === "All" || s.mood === activeMood;
+        const qOk = !q ||
+          (s.title || "").toLowerCase().includes(q) ||
+          (s.artist || "").toLowerCase().includes(q) ||
+          (s.note || "").toLowerCase().includes(q);
+        return mOk && qOk;
       });
 
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">သီချင်း မရှိသေးပါဘူး</div>`;
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty">သီချင်း မရှိသေးပါဘူး</div>`;
         return;
       }
 
-      listEl.innerHTML = filtered
-        .map(
-          (song) => `
+      listEl.innerHTML = filtered.map((s) => {
+        const audioHtml = s.audioSrc
+          ? `<audio controls preload="metadata" src="${esc(s.audioSrc)}"></audio>`
+          : "";
+        return `
           <div class="song-item">
-            <div class="song-header">
+            <div class="song-top">
               <div>
-                <div class="song-title">${escapeHtml(song.title)}</div>
-                <div class="song-artist">${escapeHtml(song.artist)}</div>
+                <div class="song-title">${esc(s.title)}</div>
+                <div class="song-artist">${esc(s.artist)}</div>
               </div>
-              <span class="mood-badge">${escapeHtml(song.mood)}</span>
+              <span class="badge">${esc(s.mood)}</span>
             </div>
-            ${song.note ? `<div class="song-note">${escapeHtml(song.note)}</div>` : ""}
+            ${s.note ? `<div class="song-note">${esc(s.note)}</div>` : ""}
+            ${audioHtml}
             <div class="song-actions">
-              ${
-                song.link
-                  ? `<a class="song-link" href="${escapeHtml(song.link)}" target="_blank" rel="noopener noreferrer">ဖွင့်နားထောင်မယ် ↗</a>`
-                  : `<span></span>`
-              }
-              <button type="button" class="delete-btn" onclick="deleteSong('${song.id}')">ဖျက်မယ်</button>
+              ${s.link ? `<a class="song-link" href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">Link ဖွင့်မယ် ↗</a>` : `<span></span>`}
+              <button type="button" class="del-btn" onclick="removeSong('${esc(s.id)}')">ဖျက်မယ်</button>
             </div>
           </div>
-        `
-        )
-        .join("");
+        `;
+      }).join("");
     }
 
-    window.deleteSong = function (id) {
+    window.removeSong = function (id) {
       songs = songs.filter((s) => s.id !== id);
       saveSongs();
       renderSongs();
     };
 
-    form.addEventListener("submit", (e) => {
+    document.getElementById("vaultForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const newSong = {
+      const song = {
         id: Date.now().toString(),
         title: document.getElementById("title").value.trim(),
         artist: document.getElementById("artist").value.trim(),
         mood: document.getElementById("mood").value,
+        audioSrc: normalizeAudioPath(document.getElementById("audioPath").value),
         link: document.getElementById("link").value.trim(),
         note: document.getElementById("note").value.trim()
       };
-      songs.unshift(newSong);
+      songs.unshift(song);
       saveSongs();
-      form.reset();
+      e.target.reset();
       renderSongs();
     });
 
-    searchInput.addEventListener("input", renderSongs);
-
-    filterChips.addEventListener("click", (e) => {
+    document.getElementById("searchInput").addEventListener("input", renderSongs);
+    document.getElementById("filterChips").addEventListener("click", (e) => {
       if (!e.target.classList.contains("chip")) return;
       document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
       e.target.classList.add("active");
@@ -336,11 +207,7 @@
     renderSongs();
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch((err) => {
-          console.error("SW registration failed:", err);
-        });
-      });
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
   </script>
 </body>
